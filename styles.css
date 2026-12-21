@@ -44,3 +44,58 @@ p{margin:0 0 18px}.lead{font-size:19px;color:#5e665e}.small-note{font-size:13px;
 .site-footer{background:#122f28;color:#dbddd6;padding:70px 0 24px}.footer-grid{display:grid;grid-template-columns:1.15fr .8fr 1fr;gap:60px}.footer-brand img{width:260px;filter:brightness(0) invert(1);opacity:.9;margin-bottom:18px}.site-footer h3{color:#f1d69e;font-size:23px}.site-footer a{text-decoration:none;color:#e6e4dc}.site-footer a:hover{color:#f1d69e}.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:14px}.footer-bottom{margin-top:55px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:#9da69f}
 @media(max-width:980px){.main-nav{position:fixed;top:82px;left:20px;right:20px;background:#fffdf9;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:none;flex-direction:column;align-items:stretch}.main-nav.open{display:flex}.menu-toggle{display:block}.story-grid,.faq-layout,.care-grid,.contact-card,.legal-grid{grid-template-columns:1fr;gap:45px}.faq-intro{position:static}.decorative-card{min-height:350px}.two-col{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
 @media(max-width:650px){.container{width:min(100% - 28px,1180px)}.section{padding:74px 0}.hero::after{inset:10px}.hero-inner{padding:80px 0}.brand img{width:155px}.product-card{grid-template-columns:1fr;padding:26px}.product-mark{width:100px}.quote-wrap{padding:44px 10px}.policy-card,.contact-card{padding:28px}.footer-grid{grid-template-columns:1fr}.footer-brand{grid-column:auto}.footer-links{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.accordion summary{font-size:22px}.accordion details p{padding-right:10px}}
+
+/* Jesus Keepsake Collection — real product photography */
+.collection-hero{min-height:auto;background:linear-gradient(118deg,#fcf9f2 0%,#f4ebdc 100%)}
+.collection-hero::after{display:none}
+.collection-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.84fr);gap:clamp(38px,7vw,98px);align-items:center;text-align:left;max-width:1180px;padding:60px 0 64px}
+.collection-hero-copy{padding:24px 0}
+.collection-hero-copy .eyebrow,.collection-intro .eyebrow{color:#85601f;letter-spacing:.18em}
+.collection-hero-copy h1{font-size:clamp(65px,8vw,116px);line-height:.9;letter-spacing:-.035em;margin:22px 0 28px}
+.collection-hero-copy .hero-copy{font-family:Inter,sans-serif;font-size:clamp(17px,1.8vw,20px);line-height:1.75;margin:0 0 32px;max-width:540px;color:#4c6055}
+.collection-hero-copy .hero-actions{justify-content:flex-start;gap:12px}
+.collection-hero-figure{margin:0;background:var(--green);border-radius:16px;overflow:hidden;box-shadow:0 20px 54px rgba(23,63,52,.18)}
+.collection-hero-figure img{display:block;width:100%;height:clamp(440px,51vw,620px);object-fit:cover;object-position:center 54%}
+.collection-hero-figure figcaption{padding:13px 18px;color:#f7e7c6;text-align:center;font-family:"Cormorant Garamond",serif;font-size:21px;letter-spacing:.025em}
+.collection-shop{background:var(--paper);padding-top:84px}
+.collection-intro{margin:0 auto 44px;max-width:690px}
+.collection-intro h2{margin-bottom:16px}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.collection-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid rgba(185,138,59,.25);border-radius:15px;overflow:hidden;box-shadow:0 10px 32px rgba(23,63,52,.05)}
+.collection-photo{display:block;overflow:hidden;background:#ece3d6;aspect-ratio:4/5}
+.collection-photo img{width:100%;height:100%;object-fit:cover;object-position:center 55%;transition:transform .35s ease}
+.collection-photo:hover img{transform:scale(1.025)}
+.collection-card-body{display:flex;flex-direction:column;flex:1;padding:24px}
+.collection-card-body h3{font-size:clamp(27px,2.4vw,34px);line-height:1.06;margin:0 0 12px}
+.collection-card-body p{font-size:14px;line-height:1.7;color:#536158;margin:0 0 22px}
+.collection-card-body .text-link{margin-top:auto;font-size:13px;letter-spacing:.01em;padding-top:14px;border-top:1px solid rgba(185,138,59,.25);display:flex;justify-content:space-between;align-items:center}
+.collection-contact{margin-top:36px;display:flex;align-items:center;justify-content:space-between;gap:30px;border-radius:16px;padding:28px 32px;background:#eee8dc;border:1px solid var(--line)}
+.collection-contact h3{margin:0 0 6px;font-size:32px}
+.collection-contact p{margin:0;color:#536158;font-size:15px}
+.collection-contact-actions{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}
+.collection-shop a:focus-visible,.collection-hero a:focus-visible{outline:3px solid #85601f;outline-offset:4px}
+section[id]{scroll-margin-top:100px}
+@media(max-width:980px){
+  .collection-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:30px;padding:44px 0}
+  .collection-hero-copy h1{font-size:clamp(60px,9vw,84px)}
+  .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .collection-hero-figure img{height:clamp(390px,58vw,540px)}
+  .collection-contact{align-items:flex-start;flex-direction:column;gap:18px}
+}
+@media(max-width:650px){
+  .collection-hero-inner{grid-template-columns:1fr;gap:24px;padding:36px 0 30px}
+  .collection-hero-copy{padding:0 4px;text-align:center}
+  .collection-hero-copy h1{font-size:clamp(66px,15vw,90px);margin:12px 0 22px}
+  .collection-hero-copy .hero-actions{justify-content:center}
+  .collection-hero-copy .hero-copy{margin-bottom:24px}
+  .collection-hero-figure img{height:auto;aspect-ratio:4/5;object-fit:cover}
+  .collection-shop{padding-top:58px}
+  .collection-grid{gap:14px}
+  .collection-card-body{padding:14px}
+  .collection-card-body h3{font-size:25px}
+  .collection-card-body p{font-size:13px;margin-bottom:15px}
+  .collection-card-body .text-link{font-size:12px;gap:5px}
+  .collection-contact{padding:24px 20px}
+}
+@media(max-width:360px){.collection-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.collection-photo img,.btn{transition:none}}
