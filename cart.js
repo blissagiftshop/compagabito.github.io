@@ -41,19 +41,37 @@
     { name: 'Complete Keepsake Gift Bundle', ids: ['plush', 'name-tag', 'scarf', 'pin-shepherd', 'pin-heart', 'tote'], price: 3495 },
     { name: 'Personalized Scarf Look', ids: ['plush', 'scarf', 'name-tag'], price: 2445 },
     { name: 'Personalized Keepsake Bundle', ids: ['plush', 'name-tag'], price: 2295 },
-    { name: 'Scarf Look', ids: ['plush', 'scarf'], price: 2145 }
+    { name: 'Scarf Look', ids: ['plush', 'scarf'], price: 2145 },
+    { name: 'Personalization Accessory Duo', ids: ['name-tag', 'scarf'], price: 495 }
   ];
   function calculateBundleSavings(catalog, current) {
     const remaining = { ...current };
     const discounts = [];
-    for (const offer of BUNDLE_OFFERS) {
-      if (offer.ids.some(id => !Object.prototype.hasOwnProperty.call(catalog, id))) continue;
-      const quantity = Math.min(...offer.ids.map(id => remaining[id] || 0));
-      const savingPerBundle = offer.ids.reduce((total, id) => total + catalog[id].price, 0) - offer.price;
-      if (quantity < 1 || savingPerBundle <= 0) continue;
+    const perBundle = BUNDLE_OFFERS.map(offer => offer.ids.every(id => Object.prototype.hasOwnProperty.call(catalog, id))
+      ? Math.max(0, offer.ids.reduce((total, id) => total + catalog[id].price, 0) - offer.price) : 0);
+    function match(index, quantity) {
+      if (!quantity || !perBundle[index]) return;
+      const offer = BUNDLE_OFFERS[index];
       for (const id of offer.ids) remaining[id] -= quantity;
-      discounts.push({ name: offer.name, quantity, amount: savingPerBundle * quantity });
+      discounts.push({ name: offer.name, quantity, amount: perBundle[index] * quantity });
     }
+    const maxGift = Math.min(...BUNDLE_OFFERS[0].ids.map(id => remaining[id] || 0));
+    match(0, maxGift);
+    // The accessory duo overlaps the plush bundles. Select the best valid combination,
+    // never count one product twice, and prefer complete looks on a savings tie.
+    const plush = remaining.plush || 0, tags = remaining['name-tag'] || 0, scarves = remaining.scarf || 0;
+    let best = { savings: 0, counts: [0, 0, 0, 0] };
+    for (let full = perBundle[1] ? Math.min(plush, tags, scarves) : 0; full >= 0; full--) {
+      for (let tag = perBundle[2] ? Math.min(plush - full, tags - full) : 0; tag >= 0; tag--) {
+        for (let scarf = perBundle[3] ? Math.min(plush - full - tag, scarves - full) : 0; scarf >= 0; scarf--) {
+          const duo = perBundle[4] ? Math.min(tags - full - tag, scarves - full - scarf) : 0;
+          const counts = [full, tag, scarf, duo];
+          const savings = counts.reduce((total, count, i) => total + count * perBundle[i + 1], 0);
+          if (savings > best.savings) best = { savings, counts };
+        }
+      }
+    }
+    best.counts.forEach((quantity, index) => match(index + 1, quantity));
     return discounts;
   }
 
@@ -81,13 +99,32 @@
       '', 'Please confirm the final shipping cost, total and payment instructions.', 'Thank you!'].join('\n');
   }
 
+  // Public Tally form receives only the cart and prices as hidden fields. Customers
+  // enter their contact and delivery details directly in Tally, never in a URL.
+  function buildTallyCheckoutUrl(summary, formId, reference, embed = true) {
+    if (!/^[A-Za-z0-9]{4,32}$/.test(formId || '') || !summary.count) return null;
+    const url = new URL('https://tally.so/' + (embed ? 'embed/' : 'r/') + formId);
+    const parameters = {
+      order_reference: reference,
+      cart_items: summary.items.map(item => item.quantity + ' × ' + item.name + ' — ' + peso(item.lineTotal)).join('\n'),
+      cart_quantities: summary.items.map(item => item.id + ':' + item.quantity).join(','),
+      cart_subtotal: String(summary.subtotal),
+      bundle_savings: String(summary.discount),
+      order_total: String(summary.total),
+      currency: 'PHP'
+    };
+    if (embed) Object.assign(parameters, { alignLeft: '1', hideTitle: '1', transparentBackground: '1' });
+    for (const [key, value] of Object.entries(parameters)) url.searchParams.set(key, value);
+    return url.toString();
+  }
+
   function mailLink(summary) {
     return 'mailto:hello@thegentleshepherdco.com?subject=' +
       encodeURIComponent('TGSC Shopping Cart Order') + '&body=' + encodeURIComponent(orderText(summary));
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { normalizeCart, changeQuantity, addBundle, calculateBundleSavings, summarize, orderText, mailLink, peso };
+    module.exports = { normalizeCart, changeQuantity, addBundle, calculateBundleSavings, summarize, orderText, mailLink, buildTallyCheckoutUrl, peso };
   }
   if (typeof document === 'undefined') return;
 
@@ -102,6 +139,21 @@
   const openButton = document.getElementById('cart-open');
   const list = document.getElementById('cart-items');
   const checkout = document.getElementById('cart-checkout');
+  const tallyFormId = dialog && /^[A-Za-z0-9]{4,32}$/.test(dialog.dataset.tallyFormId || '') ? dialog.dataset.tallyFormId : '';
+  const tallyPanel = document.getElementById('tally-checkout');
+  const tallyFrame = document.getElementById('tally-order-frame');
+  const tallyBack = document.getElementById('tally-back');
+  const tallyOpen = document.getElementById('tally-open');
+  const cartFooter = dialog && dialog.querySelector('.cart-dialog-footer');
+  const cartHeading = document.getElementById('cart-heading');
+  function returnToCart() {
+    if (!tallyPanel || !tallyFrame || !cartFooter || !cartHeading) return;
+    tallyPanel.hidden = true;
+    tallyFrame.removeAttribute('src');
+    list.hidden = false;
+    cartFooter.hidden = false;
+    cartHeading.textContent = 'Your shopping cart';
+  }
   const copyButton = document.getElementById('cart-copy');
   const copyFallback = document.getElementById('cart-copy-fallback');
   const message = document.getElementById('cart-message');
@@ -168,9 +220,10 @@
         info.append(controls, actionButton(item.id, 'remove', 'Remove', 'Remove ' + item.name + ' from cart', 'cart-remove'));
         row.append(img, info); list.append(row);
       }
-      checkout.href = mailLink(summary);
+      checkout.href = tallyFormId ? '#tally-checkout' : mailLink(summary);
+      checkout.textContent = tallyFormId ? 'Continue to Checkout' : 'Continue to Order by Email';
       checkout.setAttribute('aria-disabled', 'false');
-      copyButton.disabled = false;
+      copyButton.disabled = Boolean(tallyFormId);
     }
     if (focusId && dialog.open) {
       const next = Array.from(list.querySelectorAll('button')).find(b =>
@@ -184,6 +237,7 @@
     opener = trigger || openButton;
     clearTimeout(toastTimer); toast.hidden = true;
     if (!dialog.open) {
+      returnToCart();
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');
       document.body.classList.add('cart-open');
@@ -200,6 +254,7 @@
   document.getElementById('cart-close').addEventListener('click', closeCart);
   document.getElementById('cart-continue').addEventListener('click', closeCart);
   dialog.addEventListener('close', () => {
+    returnToCart();
     document.body.classList.remove('cart-open');
     (opener || openButton).focus();
   });
@@ -243,9 +298,29 @@
     cart = changeQuantity(catalog, cart, id, delta);
     save(); render(id, action);
   });
+  if (tallyFormId) {
+    const note = cartFooter.querySelector('.cart-note');
+    if (note) note.textContent = 'Enter your delivery details and place your order. We’ll confirm shipping and payment separately.';
+  }
+  if (tallyBack) tallyBack.addEventListener('click', () => { returnToCart(); checkout.focus(); });
   checkout.addEventListener('click', event => {
-    if (summarize(catalog, cart).count === 0) { event.preventDefault(); return; }
-    message.textContent = 'Your order email is ready. Please send it to complete your order request.';
+    const summary = summarize(catalog, cart);
+    if (summary.count === 0) { event.preventDefault(); return; }
+    if (tallyFormId && tallyPanel && tallyFrame && tallyOpen && cartFooter && cartHeading) {
+      event.preventDefault();
+      const reference = 'TGSC-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const url = buildTallyCheckoutUrl(summary, tallyFormId, reference);
+      if (!url) return;
+      tallyOpen.href = buildTallyCheckoutUrl(summary, tallyFormId, reference, false);
+      tallyFrame.src = url;
+      list.hidden = true;
+      cartFooter.hidden = true;
+      tallyPanel.hidden = false;
+      cartHeading.textContent = 'Checkout';
+      cartHeading.focus();
+    } else {
+      message.textContent = 'Your order email is ready. Please send it to complete your order request.';
+    }
   });
   copyButton.addEventListener('click', async () => {
     const summary = summarize(catalog, cart);
@@ -258,7 +333,7 @@
     }
   });
   window.addEventListener('storage', event => {
-    if (event.key === STORAGE_KEY || event.key === null) { cart = readCart(); render(); }
+    if (event.key === STORAGE_KEY || event.key === null) { returnToCart(); cart = readCart(); render(); }
   });
   render();
 }());

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261222-holiday" />
+  <link rel="stylesheet" href="styles.css?v=20261222-personalize" />
 </head>
 <body>
   <header class="site-header" id="top">
@@ -41,10 +41,14 @@
         <div class="collection-hero-copy">
           <p class="eyebrow">Meet the Gentle Shepherd Jesus Keepsake Plush</p>
           <h1>Welcome Him home<br />for the holidays.</h1>
-          <p class="hero-copy">A gift of faith, comfort and love for every occasion. Beautifully presented in its signature keepsake box, our Jesus plush is made to be cherished and personalized with thoughtful accessories.</p>
+          <p class="hero-copy">A gift of faith, comfort and love for every occasion. Meet our signature boxed Jesus Keepsake Plush, now ₱1,995 — make it uniquely yours with a personalized name tag.</p>
+          <div class="hero-personalize">
+            <a href="products/studio/personalized-keepsake-hero.webp" target="_blank" rel="noopener" aria-label="Enlarge personalized keepsake plush photo"><img src="products/studio/personalized-keepsake-hero.webp" alt="Jesus plush with an optional name tag displaying the example name Grace" width="1122" height="1402" /></a>
+            <div><h2>Make it yours.</h2><p>Add a name tag for only <strong>₱300 with your plush</strong> (₱395 separately). Write your name or a loved one’s name on the keepsake card and slip it in.</p></div>
+          </div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#shop">Shop the Collection</a>
-            <button type="button" class="btn btn-ghost cart-bundle-add" data-cart-bundle="plush,name-tag" data-bundle-name="Personalized Keepsake Bundle">Personalized Bundle · ₱2,295</button>
+            <button type="button" class="btn btn-primary cart-bundle-add" data-cart-bundle="plush,name-tag" data-bundle-name="Personalized Keepsake Bundle">Personalize Your Plush · ₱2,295</button>
+            <a class="btn btn-ghost" href="#shop">Shop the Collection</a>
           </div>
         </div>
         <figure class="collection-hero-figure">
@@ -209,6 +213,20 @@
               </div>
             </div>
           </article>
+        </div>
+        <div class="accessory-duo" id="accessory-duo">
+          <div class="accessory-duo-photos">
+            <a href="products/studio/keepsake-name-tag-closeup.webp" target="_blank" rel="noopener" aria-label="Enlarge Keepsake Name Tag photo"><img src="products/studio/keepsake-name-tag-closeup.webp" alt="Personalized cream keepsake name tag" width="1122" height="1402" loading="lazy" /></a>
+            <a href="products/studio/keepsake-scarf-closeup.webp" target="_blank" rel="noopener" aria-label="Enlarge Keepsake Scarf photo"><img src="products/studio/keepsake-scarf-closeup.webp" alt="Crimson embroidered cross scarf" width="1122" height="1402" loading="lazy" /></a>
+          </div>
+          <div class="accessory-duo-copy">
+            <h3>Personalization Accessory Duo</h3>
+            <p>Style your Jesus Keepsake Plush with the soft name tag and crimson cross scarf. Plush sold separately.</p>
+            <div class="accessory-duo-purchase">
+              <div class="discounted-price"><strong class="accessory-duo-price">₱495</strong><p class="bundle-savings"><s>₱644</s> <span>Save ₱149</span></p></div>
+              <button type="button" class="btn btn-primary cart-bundle-add" data-cart-bundle="name-tag,scarf" data-bundle-name="Personalization Accessory Duo">Add Accessory Duo</button>
+            </div>
+          </div>
         </div>
         <section class="keepsake-styles" id="style-options" aria-labelledby="style-options-heading">
           <div class="narrow center collection-intro">
@@ -428,7 +446,7 @@
   </footer>
 
   <script src="script.js"></script>
-  <dialog class="cart-dialog" id="shopping-cart" aria-labelledby="cart-heading">
+  <dialog class="cart-dialog" id="shopping-cart" aria-labelledby="cart-heading" data-tally-form-id="">
     <div class="cart-dialog-header">
       <div>
         <h2 id="cart-heading" tabindex="-1">Your shopping cart</h2>
@@ -437,6 +455,7 @@
       <button class="cart-close" id="cart-close" type="button" aria-label="Close shopping cart">×</button>
     </div>
     <div class="cart-items" id="cart-items"></div>
+    <section id="tally-checkout" class="tally-checkout" hidden aria-label="Delivery and order details"><button id="tally-back" class="cart-continue" type="button">Back to shopping cart</button><iframe id="tally-order-frame" title="TGSC checkout — delivery and order details" referrerpolicy="no-referrer" loading="lazy"></iframe><p class="cart-note">If the form does not load, <a id="tally-open" target="_blank" rel="noopener">open the secure order form</a>.</p></section>
     <div class="cart-dialog-footer">
       <div class="cart-subtotal"><span>Item subtotal</span><strong id="cart-subtotal">₱0</strong></div>
       <div class="cart-subtotal cart-bundle-savings" id="cart-discount-row" hidden><span>Bundle savings</span><strong id="cart-discount">−₱0</strong></div>
@@ -454,7 +473,7 @@
     <span id="cart-toast-text" role="status" aria-live="polite"></span>
     <button type="button" id="cart-toast-open">View cart</button>
   </div>
-  <script src="cart.js?v=20261222-gift"></script>
+  <script src="cart.js?v=20261222-personalize"></script>
 
 </body>
 </html>

@@ -234,3 +234,17 @@ body.cart-open{overflow:hidden}
 .contact-details .business-address{margin:4px 0;color:var(--green);font-weight:500}
 .site-footer .business-address{margin:12px 0;font-size:13px;max-width:340px}
 .site-footer a[href^="mailto:"]{overflow-wrap:anywhere}
+
+/* Personalized name-tag upsell and accessory duo */
+.hero-personalize{display:flex;align-items:center;text-align:left;gap:15px;margin:0 0 23px;max-width:540px;padding:12px;border:1px solid rgba(185,138,59,.32);background:rgba(255,255,255,.62);border-radius:12px}
+.hero-personalize a{display:block;flex:0 0 90px;overflow:hidden;border-radius:8px;background:#f1e9dd}
+.hero-personalize img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hero-personalize h2{font-size:28px;line-height:1.05;margin:0 0 7px}
+.hero-personalize p{font-size:13px;line-height:1.55;color:#536158;margin:0}
+.hero-personalize strong{color:var(--green)}
+.accessory-duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center;gap:28px;padding:22px;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:15px;scroll-margin-top:100px}
+.accessory-duo-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.accessory-duo-photos a{display:block;overflow:hidden;border-radius:10px}.accessory-duo-photos img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.accessory-duo h3{font-size:clamp(29px,3vw,39px);margin:0 0 12px}.accessory-duo p{color:#536158;font-size:14px;line-height:1.6;margin:0 0 16px}.accessory-duo-purchase{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.accessory-duo-price{color:var(--green);font-size:32px}.accessory-duo .bundle-savings{margin:4px 0 0;font-size:13px}.accessory-duo .btn{min-height:44px;padding:0 16px;box-shadow:none}
+.tally-checkout{padding:10px 18px 18px;min-height:0;overflow-y:auto;flex:1}.tally-checkout[hidden]{display:none}.tally-checkout iframe{border:0;width:100%;height:calc(100dvh - 150px);min-height:430px;display:block}.tally-checkout .cart-note{text-align:center}.tally-checkout .cart-note a{color:var(--green)}
+@media(max-width:650px){.hero-personalize{margin-left:auto;margin-right:auto}.accessory-duo{grid-template-columns:1fr;gap:18px;padding:16px}.accessory-duo .btn{width:100%}.accessory-duo-photos{max-width:420px;margin:auto}}
