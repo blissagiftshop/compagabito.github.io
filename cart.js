@@ -1,4 +1,4 @@
-/* TGSC shopping cart — local cart state; checkout by email, not online payment. */
+/* TGSC shopping cart — local cart state; Tally checkout, not online payment. */
 (function () {
   'use strict';
   const MAX_QUANTITY = 99;
@@ -40,7 +40,7 @@
   const BUNDLE_OFFERS = [
     { name: 'Complete Keepsake Gift Bundle', ids: ['plush', 'name-tag', 'scarf', 'pin-shepherd', 'pin-heart', 'tote'], price: 3495 },
     { name: 'Personalized Scarf Look', ids: ['plush', 'scarf', 'name-tag'], price: 2445 },
-    { name: 'Personalized Keepsake Bundle', ids: ['plush', 'name-tag'], price: 2295 },
+    { name: 'Personalized Keepsake Gift', ids: ['plush', 'name-tag'], price: 2390 },
     { name: 'Scarf Look', ids: ['plush', 'scarf'], price: 2145 },
     { name: 'Personalization Accessory Duo', ids: ['name-tag', 'scarf'], price: 495 }
   ];
@@ -285,7 +285,7 @@
       }
       cart = next;
       save(); render(); showCart(button);
-      message.textContent = 'Added ' + button.dataset.bundleName + ' to your cart. Bundle savings are applied automatically.';
+      message.textContent = 'Added ' + button.dataset.bundleName + ' to your cart.' + (summarize(catalog, cart).discount ? ' Applicable bundle savings are applied automatically.' : '');
     });
   }
   list.addEventListener('click', event => {

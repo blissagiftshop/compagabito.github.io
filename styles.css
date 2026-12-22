@@ -248,3 +248,20 @@ body.cart-open{overflow:hidden}
 .accessory-duo h3{font-size:clamp(29px,3vw,39px);margin:0 0 12px}.accessory-duo p{color:#536158;font-size:14px;line-height:1.6;margin:0 0 16px}.accessory-duo-purchase{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.accessory-duo-price{color:var(--green);font-size:32px}.accessory-duo .bundle-savings{margin:4px 0 0;font-size:13px}.accessory-duo .btn{min-height:44px;padding:0 16px;box-shadow:none}
 .tally-checkout{padding:10px 18px 18px;min-height:0;overflow-y:auto;flex:1}.tally-checkout[hidden]{display:none}.tally-checkout iframe{border:0;width:100%;height:calc(100dvh - 150px);min-height:430px;display:block}.tally-checkout .cart-note{text-align:center}.tally-checkout .cart-note a{color:var(--green)}
 @media(max-width:650px){.hero-personalize{margin-left:auto;margin-right:auto}.accessory-duo{grid-template-columns:1fr;gap:18px;padding:16px}.accessory-duo .btn{width:100%}.accessory-duo-photos{max-width:420px;margin:auto}}
+
+/* Boxed plush and name tag shown together in the hero. */
+.holiday-hero .collection-hero-inner{grid-template-columns:minmax(0,.83fr) minmax(0,1.35fr);gap:clamp(26px,3.7vw,52px)}
+.holiday-hero .collection-hero-copy h1{font-size:clamp(54px,5.8vw,83px)}
+.holiday-hero .hero-copy strong{display:block;color:var(--green);font-size:clamp(21px,2vw,26px);margin-top:9px}
+.holiday-hero .hero-personalize{padding:16px 18px}
+.hero-product-pair{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:center;gap:16px;min-width:0}
+.hero-product-pair .collection-hero-figure{min-width:0}
+.hero-product-pair .collection-hero-figure img,.hero-tag-figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
+.hero-product-pair .collection-hero-figure figcaption{font-size:clamp(16px,1.7vw,21px);line-height:1.25;padding:13px 12px}
+.hero-tag-figure{min-width:0;margin:0;background:var(--paper);border:1px solid var(--line);overflow:hidden;border-radius:13px;box-shadow:0 14px 32px rgba(23,63,52,.11)}
+.hero-tag-figure a{display:block}
+.hero-tag-figure figcaption{text-align:center;padding:12px 9px;color:var(--green);line-height:1.35}
+.hero-tag-figure figcaption strong{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(19px,2vw,26px);font-weight:600}
+.hero-tag-figure figcaption span{display:block;font-size:12px;margin-top:4px}
+@media(max-width:900px){.holiday-hero .collection-hero-inner{grid-template-columns:1fr;gap:28px;text-align:center}.holiday-hero .collection-hero-copy{max-width:680px;margin:auto;padding:0}.holiday-hero .collection-hero-copy .eyebrow,.holiday-hero .collection-hero-copy .hero-copy,.holiday-hero .hero-personalize{margin-left:auto;margin-right:auto}.holiday-hero .collection-hero-copy .hero-actions{justify-content:center}.hero-product-pair{max-width:700px;width:100%;margin:0 auto}}
+@media(max-width:500px){.hero-product-pair{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;align-items:center}.hero-product-pair .collection-hero-figure figcaption{font-size:15px;padding:9px 6px}.hero-tag-figure figcaption{padding:9px 5px}.hero-tag-figure figcaption span{font-size:10px}.hero-tag-figure figcaption strong{font-size:18px}.holiday-hero .hero-personalize{padding:12px 15px}}
