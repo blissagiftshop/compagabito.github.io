@@ -40,7 +40,7 @@
   const BUNDLE_OFFERS = [
     { name: 'Complete Keepsake Gift Bundle', ids: ['plush', 'name-tag', 'scarf', 'pin-shepherd', 'pin-heart', 'tote'], price: 3495 },
     { name: 'Personalized Scarf Look', ids: ['plush', 'scarf', 'name-tag'], price: 2445 },
-    { name: 'Personalized Keepsake Gift', ids: ['plush', 'name-tag'], price: 2390 },
+    { name: 'Jesus Keepsake with Personalized Name Tag', ids: ['plush', 'name-tag'], price: 2390 },
     { name: 'Scarf Look', ids: ['plush', 'scarf'], price: 2145 },
     { name: 'Personalization Accessory Duo', ids: ['name-tag', 'scarf'], price: 495 }
   ];
