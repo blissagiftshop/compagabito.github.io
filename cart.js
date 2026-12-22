@@ -1,7 +1,16 @@
 /* TGSC shopping cart — local cart state; Tally checkout, not online payment. */
 (function () {
   'use strict';
-  const MAX_QUANTITY = 99;
+  const STARTING_STOCK = 200;
+  const MAX_PLUSH_PER_ORDER = 3;
+  const MAX_ACCESSORY_ONLY = 5;
+  // Initial quantity ceilings until the live confirmed-order inventory database is connected.
+  // These do not reserve or decrement shared inventory.
+  function maxQuantity(id, catalog) {
+    const stock = Number.isInteger(catalog[id]?.available) ? Math.max(0, catalog[id].available) : STARTING_STOCK;
+    return Math.min(stock, id === 'plush' ? MAX_PLUSH_PER_ORDER : STARTING_STOCK);
+  }
+  function isBulkAccessoryOrder(summary) { return summary.plushQuantity === 0 && summary.accessoryQuantity > MAX_ACCESSORY_ONLY; }
   const STORAGE_KEY = 'tgsc-shopping-cart-v1';
   const peso = value => '₱' + Number(value).toLocaleString('en-PH', { maximumFractionDigits: 0 });
 
@@ -11,7 +20,8 @@
     for (const id of Object.keys(catalog)) {
       const quantity = Number(raw[id]);
       if (Number.isFinite(quantity) && Number.isInteger(quantity) && quantity > 0) {
-        clean[id] = Math.min(quantity, MAX_QUANTITY);
+        const allowed = Math.min(quantity, maxQuantity(id, catalog));
+        if (allowed > 0) clean[id] = allowed;
       }
     }
     return clean;
@@ -20,7 +30,7 @@
   function changeQuantity(catalog, raw, id, delta) {
     const next = normalizeCart(catalog, raw);
     if (!Object.prototype.hasOwnProperty.call(catalog, id) || !Number.isInteger(delta)) return next;
-    const quantity = Math.max(0, Math.min(MAX_QUANTITY, (next[id] || 0) + delta));
+    const quantity = Math.max(0, Math.min(maxQuantity(id, catalog), (next[id] || 0) + delta));
     if (quantity) next[id] = quantity;
     else delete next[id];
     return next;
@@ -30,7 +40,7 @@
   function addBundle(catalog, raw, ids) {
     if (!Array.isArray(ids) || !ids.length || new Set(ids).size !== ids.length) return null;
     const next = normalizeCart(catalog, raw);
-    if (ids.some(id => !Object.prototype.hasOwnProperty.call(catalog, id) || (next[id] || 0) >= MAX_QUANTITY)) return null;
+    if (ids.some(id => !Object.prototype.hasOwnProperty.call(catalog, id) || (next[id] || 0) >= maxQuantity(id, catalog))) return null;
     for (const id of ids) next[id] = (next[id] || 0) + 1;
     return next;
   }
@@ -83,7 +93,9 @@
     const subtotal = items.reduce((n, item) => n + item.lineTotal, 0);
     const discounts = calculateBundleSavings(catalog, current);
     const discount = discounts.reduce((n, entry) => n + entry.amount, 0);
-    return { items, count: items.reduce((n, item) => n + item.quantity, 0),
+    const count = items.reduce((n, item) => n + item.quantity, 0);
+    const plushQuantity = current.plush || 0;
+    return { items, count, plushQuantity, accessoryQuantity: count - plushQuantity,
       subtotal, discounts, discount, total: subtotal - discount };
   }
 
@@ -102,7 +114,7 @@
   // Public Tally form receives only the cart and prices as hidden fields. Customers
   // enter their contact and delivery details directly in Tally, never in a URL.
   function buildTallyCheckoutUrl(summary, formId, reference, embed = true) {
-    if (!/^[A-Za-z0-9]{4,32}$/.test(formId || '') || !summary.count) return null;
+    if (!/^[A-Za-z0-9]{4,32}$/.test(formId || '') || !summary.count || summary.plushQuantity > MAX_PLUSH_PER_ORDER || isBulkAccessoryOrder(summary)) return null;
     const url = new URL('https://tally.so/' + (embed ? 'embed/' : 'r/') + formId);
     const parameters = {
       order_reference: reference,
@@ -111,6 +123,9 @@
       cart_subtotal: String(summary.subtotal),
       bundle_savings: String(summary.discount),
       order_total: String(summary.total),
+      plush_quantity: String(summary.plushQuantity),
+      accessory_quantity: String(summary.accessoryQuantity),
+      extra_plush_quantity: String(Math.max(0, summary.plushQuantity - 1)),
       currency: 'PHP'
     };
     if (embed) Object.assign(parameters, { alignLeft: '1', hideTitle: '1', transparentBackground: '1' });
@@ -124,7 +139,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { normalizeCart, changeQuantity, addBundle, calculateBundleSavings, summarize, orderText, mailLink, buildTallyCheckoutUrl, peso };
+    module.exports = { normalizeCart, changeQuantity, addBundle, calculateBundleSavings, summarize, orderText, mailLink, buildTallyCheckoutUrl, maxQuantity, isBulkAccessoryOrder, peso };
   }
   if (typeof document === 'undefined') return;
 
@@ -201,6 +216,7 @@
     if (summary.count === 0) {
       list.append(element('p', 'cart-empty', 'Your cart is empty. Add a keepsake or accessory to begin.'));
       checkout.removeAttribute('href');
+      checkout.textContent = tallyFormId ? 'Continue to Checkout' : 'Continue to Order by Email';
       checkout.setAttribute('aria-disabled', 'true');
       copyButton.disabled = true;
     } else {
@@ -213,15 +229,16 @@
         const controls = element('div', 'cart-line-controls');
         const qty = element('div', 'cart-quantity'); qty.setAttribute('role', 'group'); qty.setAttribute('aria-label', 'Quantity of ' + item.name);
         const minus = actionButton(item.id, 'minus', '−', 'Decrease quantity of ' + item.name);
-        const plus = actionButton(item.id, 'plus', '+', 'Increase quantity of ' + item.name); plus.disabled = item.quantity >= MAX_QUANTITY;
+        const plus = actionButton(item.id, 'plus', '+', 'Increase quantity of ' + item.name); plus.disabled = item.quantity >= maxQuantity(item.id, catalog);
         const number = element('span', '', String(item.quantity)); number.setAttribute('aria-label', item.quantity + ' selected');
         qty.append(minus, number, plus);
         controls.append(qty, element('strong', 'cart-line-total', peso(item.lineTotal)));
         info.append(controls, actionButton(item.id, 'remove', 'Remove', 'Remove ' + item.name + ' from cart', 'cart-remove'));
         row.append(img, info); list.append(row);
       }
-      checkout.href = tallyFormId ? '#tally-checkout' : mailLink(summary);
-      checkout.textContent = tallyFormId ? 'Continue to Checkout' : 'Continue to Order by Email';
+      const bulk = isBulkAccessoryOrder(summary);
+      checkout.href = tallyFormId && !bulk ? '#tally-checkout' : mailLink(summary);
+      checkout.textContent = bulk ? 'Request Bulk Delivery Quote' : (tallyFormId ? 'Continue to Checkout' : 'Continue to Order by Email');
       checkout.setAttribute('aria-disabled', 'false');
       copyButton.disabled = Boolean(tallyFormId);
     }
@@ -264,8 +281,8 @@
     button.addEventListener('click', () => {
       const id = button.dataset.productId;
       if (!catalog[id]) return;
-      if ((cart[id] || 0) >= MAX_QUANTITY) {
-        showCart(button); message.textContent = 'A maximum of ' + MAX_QUANTITY + ' of each item can be added per order.'; return;
+      if ((cart[id] || 0) >= maxQuantity(id, catalog)) {
+        showCart(button); message.textContent = id === 'plush' ? 'Maximum 3 plushies per online order. Please contact us for larger orders.' : 'This item has reached its available quantity limit.'; return;
       }
       cart = changeQuantity(catalog, cart, id, 1);
       save(); render();
@@ -280,7 +297,7 @@
       const next = addBundle(catalog, cart, ids);
       if (!next) {
         showCart(button);
-        message.textContent = 'This look could not be added. Check the cart quantities (maximum ' + MAX_QUANTITY + ' of each item).';
+        message.textContent = 'This bundle would exceed the available quantity or the 3-plush maximum. Please adjust your cart.';
         return;
       }
       cart = next;
@@ -300,12 +317,13 @@
   });
   if (tallyFormId) {
     const note = cartFooter.querySelector('.cart-note');
-    if (note) note.textContent = 'Enter your delivery details at checkout. Payment is via GCash. We’ll confirm the final total including shipping before you pay.';
+    if (note) note.textContent = 'Shipping is calculated by region at checkout. Maximum 3 plushies; accessories-only orders above 5 items require a bulk quote.';
   }
   if (tallyBack) tallyBack.addEventListener('click', () => { returnToCart(); checkout.focus(); });
   checkout.addEventListener('click', event => {
     const summary = summarize(catalog, cart);
     if (summary.count === 0) { event.preventDefault(); return; }
+    if (isBulkAccessoryOrder(summary)) { message.textContent = 'Please send the bulk-order inquiry to receive a delivery quote.'; return; }
     if (tallyFormId && tallyPanel && tallyFrame && tallyOpen && cartFooter && cartHeading) {
       event.preventDefault();
       const reference = 'TGSC-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 8).toUpperCase();
