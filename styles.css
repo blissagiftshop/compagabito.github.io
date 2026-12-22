@@ -269,9 +269,15 @@ body.cart-open{overflow:hidden}
 /* Packaging-inspired header lockup: retain the original golden shepherd mark, with a legible two-line serif wordmark. */
 .site-header .nav-wrap{min-height:86px}
 .brand-lockup{display:inline-flex;align-items:center;gap:12px;padding:8px 0;flex:0 0 auto;text-decoration:none;color:var(--green)}
-.brand-lockup .brand-symbol{width:48px;height:61px;flex:0 0 48px;display:block;background:url("tgsc-logo.png") center top / auto 250% no-repeat;mix-blend-mode:multiply}
+.brand-lockup .brand-symbol{width:56px;height:58px;flex:0 0 56px;display:block;background:url("tgsc-emblem.png") center / contain no-repeat}
 .brand-wordmark{display:flex;flex-direction:column;justify-content:center;gap:3px;font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:600;line-height:1.05;letter-spacing:.047em;white-space:nowrap}
 .brand-wordmark sup{font-family:Inter,sans-serif;font-size:.55em;letter-spacing:0;vertical-align:super;margin-left:2px}
 @media(max-width:1120px){.site-header .main-nav{top:86px}}
-@media(max-width:650px){.site-header .nav-wrap{min-height:76px;gap:8px}.site-header .main-nav{top:76px}.brand-lockup{gap:8px;padding:8px 0}.brand-lockup .brand-symbol{width:37px;height:47px;flex-basis:37px}.brand-wordmark{font-size:14px;gap:2px;letter-spacing:.025em}}
-@media(max-width:370px){.brand-lockup{gap:6px}.brand-lockup .brand-symbol{width:31px;height:39px;flex-basis:31px}.brand-wordmark{font-size:12px;letter-spacing:.015em}}
+@media(max-width:650px){.site-header .nav-wrap{min-height:76px;gap:8px}.site-header .main-nav{top:76px}.brand-lockup{gap:8px;padding:8px 0}.brand-lockup .brand-symbol{width:40px;height:42px;flex-basis:40px}.brand-wordmark{font-size:14px;gap:2px;letter-spacing:.025em}}
+@media(max-width:370px){.brand-lockup{gap:6px}.brand-lockup .brand-symbol{width:32px;height:34px;flex-basis:32px}.brand-wordmark{font-size:12px;letter-spacing:.015em}}
+
+/* Same reference emblem and TM lockup on the dark footer. */
+.site-footer .footer-brand-lockup{display:inline-flex;color:#f1d69e;margin-bottom:16px;padding:0;gap:13px}
+.site-footer .footer-brand-lockup .brand-symbol{width:61px;height:63px;flex-basis:61px;filter:brightness(1.19)}
+.site-footer .footer-brand-lockup .brand-wordmark{font-size:19px;letter-spacing:.045em}
+@media(max-width:650px){.site-footer .footer-brand-lockup{gap:10px}.site-footer .footer-brand-lockup .brand-symbol{width:48px;height:50px;flex-basis:48px}.site-footer .footer-brand-lockup .brand-wordmark{font-size:17px}}
