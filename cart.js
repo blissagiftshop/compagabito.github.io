@@ -35,21 +35,47 @@
     return next;
   }
 
+  // Bundle savings apply to qualifying items regardless of how they were added.
+  // A plush, scarf or tag can only be counted in one matched bundle.
+  const BUNDLE_OFFERS = [
+    { name: 'Personalized Scarf Look', ids: ['plush', 'scarf', 'name-tag'], price: 2445 },
+    { name: 'Personalized Keepsake Bundle', ids: ['plush', 'name-tag'], price: 2295 },
+    { name: 'Scarf Look', ids: ['plush', 'scarf'], price: 2145 }
+  ];
+  function calculateBundleSavings(catalog, current) {
+    const remaining = { ...current };
+    const discounts = [];
+    for (const offer of BUNDLE_OFFERS) {
+      if (offer.ids.some(id => !Object.prototype.hasOwnProperty.call(catalog, id))) continue;
+      const quantity = Math.min(...offer.ids.map(id => remaining[id] || 0));
+      const savingPerBundle = offer.ids.reduce((total, id) => total + catalog[id].price, 0) - offer.price;
+      if (quantity < 1 || savingPerBundle <= 0) continue;
+      for (const id of offer.ids) remaining[id] -= quantity;
+      discounts.push({ name: offer.name, quantity, amount: savingPerBundle * quantity });
+    }
+    return discounts;
+  }
+
   function summarize(catalog, raw) {
     const current = normalizeCart(catalog, raw);
     const items = Object.entries(current).map(([id, quantity]) => ({
       ...catalog[id], id, quantity, lineTotal: catalog[id].price * quantity
     }));
+    const subtotal = items.reduce((n, item) => n + item.lineTotal, 0);
+    const discounts = calculateBundleSavings(catalog, current);
+    const discount = discounts.reduce((n, entry) => n + entry.amount, 0);
     return { items, count: items.reduce((n, item) => n + item.quantity, 0),
-      subtotal: items.reduce((n, item) => n + item.lineTotal, 0) };
+      subtotal, discounts, discount, total: subtotal - discount };
   }
 
   function orderText(summary) {
     const lines = summary.items.map(item =>
       item.quantity + ' × ' + item.name + ' — ' + peso(item.price) + ' each = ' + peso(item.lineTotal));
+    const savingsLines = (summary.discounts || []).map(offer =>
+      'Bundle savings (' + offer.quantity + ' × ' + offer.name + '): −' + peso(offer.amount));
     return ['Hello The Gentle Shepherd Co.,', '', 'I would like to place the following order:',
-      '', ...lines, '', 'Item subtotal: ' + peso(summary.subtotal),
-      'Shipping: To be confirmed', 'Total before shipping: ' + peso(summary.subtotal),
+      '', ...lines, '', 'Item subtotal: ' + peso(summary.subtotal), ...savingsLines,
+      'Shipping: To be confirmed', 'Total before shipping: ' + peso(summary.total),
       '', 'Name:', 'Delivery city / municipality:', 'Any personalization or special instructions:',
       '', 'Please confirm the final shipping cost, total and payment instructions.', 'Thank you!'].join('\n');
   }
@@ -60,7 +86,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { normalizeCart, changeQuantity, addBundle, summarize, orderText, mailLink, peso };
+    module.exports = { normalizeCart, changeQuantity, addBundle, calculateBundleSavings, summarize, orderText, mailLink, peso };
   }
   if (typeof document === 'undefined') return;
 
@@ -109,7 +135,13 @@
     openButton.setAttribute('aria-label', 'Open shopping cart, ' + summary.count + (summary.count === 1 ? ' item' : ' items'));
     document.getElementById('cart-item-count').textContent = summary.count + (summary.count === 1 ? ' item' : ' items');
     document.getElementById('cart-subtotal').textContent = peso(summary.subtotal);
-    document.getElementById('cart-total').textContent = peso(summary.subtotal);
+    const discountRow = document.getElementById('cart-discount-row');
+    const discountValue = document.getElementById('cart-discount');
+    if (discountRow && discountValue) {
+      discountRow.hidden = summary.discount === 0;
+      discountValue.textContent = '−' + peso(summary.discount);
+    }
+    document.getElementById('cart-total').textContent = peso(summary.total);
     list.replaceChildren();
     message.textContent = '';
     copyFallback.hidden = true;
@@ -197,7 +229,7 @@
       }
       cart = next;
       save(); render(); showCart(button);
-      message.textContent = 'Added ' + button.dataset.bundleName + ' to your cart.';
+      message.textContent = 'Added ' + button.dataset.bundleName + ' to your cart. Bundle savings are applied automatically.';
     });
   }
   list.addEventListener('click', event => {

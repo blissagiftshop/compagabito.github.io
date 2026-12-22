@@ -193,3 +193,12 @@ body.cart-open{overflow:hidden}
 .styling-card .collection-photo{aspect-ratio:4/5}
 @media(max-width:650px){.keepsake-bundle{padding:15px}.keepsake-bundle h4{font-size:23px}.keepsake-styles{margin-top:50px;padding-top:36px}.styling-grid{gap:14px}.styling-card .collection-purchase .collection-order{width:100%}.keepsake-bundle-purchase .collection-order{width:100%}}
 @media(max-width:480px){.styling-grid{grid-template-columns:1fr}.styling-card .collection-card-body{padding:20px}}
+
+/* Bundle savings — current individual prices vs bundle prices */
+.discounted-price{flex:1 1 auto;min-width:0}
+.collection-card-body .bundle-savings{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:6px 0 0;font-size:13px;line-height:1.4;color:#646c60;font-weight:500;letter-spacing:0}
+.bundle-savings s{color:#777970}
+.bundle-savings span{display:inline-block;font-weight:600;font-size:12px;color:var(--green);background:#e5eee2;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.keepsake-bundle-purchase .bundle-savings{margin-top:6px}
+.cart-bundle-savings{color:var(--green);font-weight:600}
+.cart-bundle-savings[hidden]{display:none}
