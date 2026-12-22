@@ -265,3 +265,13 @@ body.cart-open{overflow:hidden}
 .hero-tag-figure figcaption span{display:block;font-size:12px;margin-top:4px}
 @media(max-width:900px){.holiday-hero .collection-hero-inner{grid-template-columns:1fr;gap:28px;text-align:center}.holiday-hero .collection-hero-copy{max-width:680px;margin:auto;padding:0}.holiday-hero .collection-hero-copy .eyebrow,.holiday-hero .collection-hero-copy .hero-copy,.holiday-hero .hero-personalize{margin-left:auto;margin-right:auto}.holiday-hero .collection-hero-copy .hero-actions{justify-content:center}.hero-product-pair{max-width:700px;width:100%;margin:0 auto}}
 @media(max-width:500px){.hero-product-pair{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;align-items:center}.hero-product-pair .collection-hero-figure figcaption{font-size:15px;padding:9px 6px}.hero-tag-figure figcaption{padding:9px 5px}.hero-tag-figure figcaption span{font-size:10px}.hero-tag-figure figcaption strong{font-size:18px}.holiday-hero .hero-personalize{padding:12px 15px}}
+
+/* Packaging-inspired header lockup: retain the original golden shepherd mark, with a legible two-line serif wordmark. */
+.site-header .nav-wrap{min-height:86px}
+.brand-lockup{display:inline-flex;align-items:center;gap:12px;padding:8px 0;flex:0 0 auto;text-decoration:none;color:var(--green)}
+.brand-lockup .brand-symbol{width:48px;height:61px;flex:0 0 48px;display:block;background:url("tgsc-logo.png") center top / auto 250% no-repeat;mix-blend-mode:multiply}
+.brand-wordmark{display:flex;flex-direction:column;justify-content:center;gap:3px;font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:600;line-height:1.05;letter-spacing:.047em;white-space:nowrap}
+.brand-wordmark sup{font-family:Inter,sans-serif;font-size:.55em;letter-spacing:0;vertical-align:super;margin-left:2px}
+@media(max-width:1120px){.site-header .main-nav{top:86px}}
+@media(max-width:650px){.site-header .nav-wrap{min-height:76px;gap:8px}.site-header .main-nav{top:76px}.brand-lockup{gap:8px;padding:8px 0}.brand-lockup .brand-symbol{width:37px;height:47px;flex-basis:37px}.brand-wordmark{font-size:14px;gap:2px;letter-spacing:.025em}}
+@media(max-width:370px){.brand-lockup{gap:6px}.brand-lockup .brand-symbol{width:31px;height:39px;flex-basis:31px}.brand-wordmark{font-size:12px;letter-spacing:.015em}}
