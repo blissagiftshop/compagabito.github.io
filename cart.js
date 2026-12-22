@@ -300,7 +300,7 @@
   });
   if (tallyFormId) {
     const note = cartFooter.querySelector('.cart-note');
-    if (note) note.textContent = 'Enter your delivery details and choose BDO, UnionBank or GCash at checkout. We’ll confirm shipping and payment details separately.';
+    if (note) note.textContent = 'Enter your delivery details at checkout. Payment is via GCash. We’ll confirm the final total including shipping before you pay.';
   }
   if (tallyBack) tallyBack.addEventListener('click', () => { returnToCart(); checkout.focus(); });
   checkout.addEventListener('click', event => {
