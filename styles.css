@@ -329,3 +329,23 @@ section[id],#travel-tote,.keepsake-styles,.accessory-duo{scroll-margin-top:165px
 .holiday-gifting-photo figcaption{font-size:11px;color:#e0d8c8;text-align:right;margin-top:7px}
 .holiday-gifting a:focus-visible{outline:3px solid #efce8a;outline-offset:4px}
 @media(max-width:850px){.holiday-gifting{padding:48px 0}.holiday-gifting-inner{grid-template-columns:1fr;gap:30px;max-width:640px}.holiday-gifting-copy{text-align:center}.holiday-gifting-copy p:not(.eyebrow){margin-left:auto;margin-right:auto}.holiday-gifting-photo{grid-row:1}.holiday-gifting-copy h2{font-size:clamp(42px,8vw,58px)}}
+
+/* Introductory offer remains the cart price; regular price is shown struck through. */
+.hero-intro-offer{margin:8px 0 20px;color:var(--green)}
+.hero-intro-offer .collection-price-label{margin-bottom:3px}
+.hero-price-row{display:flex;align-items:baseline;gap:14px;line-height:1.1}
+.hero-price-row strong{font-size:clamp(31px,3.4vw,43px);font-weight:600;letter-spacing:-.035em}
+.hero-price-row s{font-size:clamp(19px,2vw,23px);color:#6c746a;text-decoration-thickness:1.5px}
+.collection-price .collection-regular{display:inline-block;margin-left:10px;margin-top:0;font-size:18px;vertical-align:baseline;letter-spacing:0}
+@media(max-width:900px){.hero-price-row{justify-content:center}}
+/* A second lifestyle moment, showing the keepsake on a car journey. */
+.journey-feature{background:#f4ece0;padding:64px 0;border-bottom:1px solid var(--line)}
+.journey-feature-inner{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.18fr);align-items:center;gap:clamp(30px,5vw,70px);max-width:1060px}
+.journey-feature-copy h2{font-size:clamp(40px,4.5vw,59px);line-height:1.05;margin:0 0 20px}
+.journey-feature-copy p{max-width:450px;color:#526258;line-height:1.75;font-size:16px;margin:0 0 23px}
+.journey-feature-photo{margin:0;min-width:0}
+.journey-feature-photo a{display:block;overflow:hidden;border-radius:16px;box-shadow:0 15px 40px rgba(23,63,52,.1)}
+.journey-feature-photo img{display:block;width:100%;height:auto}
+.journey-feature-photo figcaption{font-size:11px;color:#6b7066;text-align:right;margin-top:7px}
+.journey-feature a:focus-visible,.journey-feature button:focus-visible{outline:3px solid #85601f;outline-offset:4px}
+@media(max-width:750px){.journey-feature{padding:48px 0}.journey-feature-inner{grid-template-columns:1fr;gap:27px;max-width:630px}.journey-feature-photo{grid-row:1}.journey-feature-copy{text-align:center}.journey-feature-copy p{margin-left:auto;margin-right:auto}}
