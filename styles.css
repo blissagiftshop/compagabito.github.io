@@ -104,3 +104,7 @@ section[id]{scroll-margin-top:100px}
 .collection-hero-figure > a{display:block}
 .collection-hero-figure figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:18px}
 .collection-photo-note{margin:12px 0 0;color:#605b50}
+
+/* Direct order-by-email actions for the collection. */
+.collection-order{margin-top:auto;align-self:flex-start;width:100%;min-height:44px;padding:0 16px;font-size:12px;letter-spacing:.07em;box-shadow:none}
+@media(max-width:650px){.collection-order{min-height:42px;padding:0 12px;font-size:11px}}
