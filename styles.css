@@ -211,3 +211,26 @@ body.cart-open{overflow:hidden}
 .gift-inclusions li::marker{color:var(--gold)}
 .complete-gift .collection-featured-purchase{align-items:center}
 @media(max-width:650px){.gift-inclusions{grid-template-columns:1fr;gap:5px;font-size:13px;margin-bottom:16px}}
+
+/* Holiday homepage and travel tote lifestyle story */
+.holiday-hero .collection-hero-copy h1{font-size:clamp(58px,6.5vw,94px);line-height:.94;letter-spacing:-.025em;margin:20px 0 24px}
+.holiday-hero .collection-hero-copy .eyebrow{line-height:1.5;max-width:440px}
+.holiday-hero .btn-ghost.cart-bundle-add{border:1px solid rgba(23,63,52,.25)}
+.travel-feature{background:#fffdfa;padding:78px 0;border-bottom:1px solid var(--line)}
+.travel-feature-inner{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:clamp(32px,7vw,88px);align-items:center;max-width:1060px}
+.travel-feature-photo{margin:0;border-radius:16px;overflow:hidden;background:#f1e9dd;box-shadow:0 15px 40px rgba(23,63,52,.10)}
+.travel-feature-photo a{display:block}
+.travel-feature-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.travel-feature-copy h2{font-size:clamp(40px,5vw,62px);line-height:1.02;margin:12px 0 22px}
+.travel-feature-copy p:not(.eyebrow){color:#526258;line-height:1.75;font-size:16px;max-width:510px}
+.travel-feature-copy .travel-feature-specs{font-weight:600;color:var(--green);margin:16px 0 24px}
+.travel-photo-link{font-size:13px;color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px;margin:0 0 16px;align-self:flex-start}
+#travel-tote{scroll-margin-top:105px}
+.travel-feature a:focus-visible,.travel-photo-link:focus-visible{outline:3px solid #85601f;outline-offset:4px}
+@media(max-width:980px){.holiday-hero .collection-hero-copy h1{font-size:clamp(55px,7.4vw,76px)}.travel-feature{padding:58px 0}.travel-feature-inner{gap:34px}}
+@media(max-width:650px){.holiday-hero .collection-hero-copy h1{font-size:clamp(54px,12vw,76px);margin:14px 0 22px}.holiday-hero .collection-hero-copy .eyebrow{margin-left:auto;margin-right:auto}.travel-feature{padding:48px 0}.travel-feature-inner{grid-template-columns:1fr;gap:26px}.travel-feature-copy{text-align:center;padding:0 6px}.travel-feature-copy h2{font-size:44px}.travel-feature-copy p:not(.eyebrow){margin-left:auto;margin-right:auto}}
+
+.business-address{font-style:normal;line-height:1.55;overflow-wrap:break-word}
+.contact-details .business-address{margin:4px 0;color:var(--green);font-weight:500}
+.site-footer .business-address{margin:12px 0;font-size:13px;max-width:340px}
+.site-footer a[href^="mailto:"]{overflow-wrap:anywhere}
