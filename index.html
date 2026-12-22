@@ -28,6 +28,10 @@
         <a href="#care">Care Guide</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button type="button" class="header-cart" id="cart-open" aria-label="Open shopping cart" aria-haspopup="dialog" aria-controls="shopping-cart">
+        <span class="cart-bag-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span>
+        <span>Cart</span><span class="cart-count" id="cart-count">0</span>
+      </button>
     </div>
   </header>
 
@@ -44,8 +48,8 @@
           </div>
         </div>
         <figure class="collection-hero-figure">
-          <a href="products/collection-gift-display.webp" aria-label="View original collection photo"><img src="products/studio/collection-gift-display.webp" alt="The Gentle Shepherd Co. gift collection featuring our boxed Jesus plush, gift bag, name tag, crimson scarf and pin" width="1122" height="1402" fetchpriority="high" /></a>
-          <figcaption><a href="products/collection-gift-display.webp">View original collection photo</a></figcaption>
+          <img src="products/studio/hero-keepsake.webp" alt="AI-styled presentation of the Jesus Keepsake Plush wearing its heart necklace and headband beside the signature keepsake box" width="1122" height="1402" fetchpriority="high" />
+          <figcaption>Jesus Keepsake Collection · AI-styled presentation</figcaption>
         </figure>
       </div>
     </section>
@@ -55,7 +59,8 @@
         <div class="narrow center collection-intro">
           <p class="eyebrow">Shop the collection</p>
           <h2>Made to be cherished.</h2>
-          <p class="lead">Shop our Jesus Keepsake Plush and faith-inspired accessories. Select Order Now to place your order by email.</p>
+          <p class="lead">Shop our Jesus Keepsake Plush and faith-inspired accessories. Add your favorites to the cart, review your total, then place your order by email.</p>
+          <noscript><p class="small-note">Please enable JavaScript to use the cart, or <a href="mailto:hello@thegentleshepherdco.com">email us to order</a>.</p></noscript>
           <p class="small-note collection-photo-note">AI-retouched studio photos. Select a photo to see the original.</p>
         </div>
         <div class="collection-grid">
@@ -76,7 +81,7 @@
                   <span class="collection-price-label">Introductory price</span>
                   <p class="collection-price">₱1,995 <span class="collection-regular">Regular price ₱2,295</span></p>
                 </div>
-                <a class="btn btn-primary collection-order" href="mailto:hello@thegentleshepherdco.com?subject=TGSC%20Order%3A%20Jesus%20Keepsake%20Plush%20with%20Heart%20Necklace%20and%20Headband&amp;body=Hello%20TGSC%2C%0A%0AI'd%20like%20to%20order%20Jesus%20Keepsake%20Plush%20with%20Heart%20Necklace%20and%20Headband.%0AIntroductory%20price%3A%20%E2%82%B11%2C995%0AQuantity%3A%20%0ADelivery%20city%3A%20%0A%0AThank%20you!" aria-label="Order Jesus Keepsake Plush at the introductory price">Order Now</a>
+                <button type="button" class="btn btn-primary collection-order cart-add" data-product-id="plush" data-product-name="Jesus Keepsake Plush with Heart Necklace and Headband" data-product-price="1995" data-product-image="products/studio/jesus-keepsake-plush.webp" aria-label="Add Jesus Keepsake Plush with Heart Necklace and Headband to cart">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -89,7 +94,7 @@
               <p>A soft cream name tag with a green strap, embroidered heart, and a personal keepsake card.</p>
               <div class="collection-purchase">
                 <p class="collection-price">₱449</p>
-                <a class="btn btn-primary collection-order" href="mailto:hello@thegentleshepherdco.com?subject=TGSC%20Order%3A%20Keepsake%20Name%20Tag&amp;body=Hello%20TGSC%2C%0A%0AI'd%20like%20to%20order%20Keepsake%20Name%20Tag.%0AQuantity%3A%20%0ADelivery%20city%3A%20%0A%0AThank%20you!" aria-label="Order Keepsake Name Tag">Order Now</a>
+                <button type="button" class="btn btn-primary collection-order cart-add" data-product-id="name-tag" data-product-name="Keepsake Name Tag" data-product-price="449" data-product-image="products/studio/keepsake-name-tag-closeup.webp" aria-label="Add Keepsake Name Tag to cart">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -102,7 +107,7 @@
               <p>A crimson fabric scarf with an embroidered cross, made to complement your plush.</p>
               <div class="collection-purchase">
                 <p class="collection-price">₱249</p>
-                <a class="btn btn-primary collection-order" href="mailto:hello@thegentleshepherdco.com?subject=TGSC%20Order%3A%20Jesus%20Keepsake%20Scarf&amp;body=Hello%20TGSC%2C%0A%0AI'd%20like%20to%20order%20Jesus%20Keepsake%20Scarf.%0AQuantity%3A%20%0ADelivery%20city%3A%20%0A%0AThank%20you!" aria-label="Order Jesus Keepsake Scarf">Order Now</a>
+                <button type="button" class="btn btn-primary collection-order cart-add" data-product-id="scarf" data-product-name="Jesus Keepsake Scarf" data-product-price="249" data-product-image="products/studio/keepsake-scarf-closeup.webp" aria-label="Add Jesus Keepsake Scarf to cart">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -115,7 +120,7 @@
               <p>Choose the Good Shepherd arch or the green Keep Jesus Close heart. Each pin is sold individually.</p>
               <div class="collection-purchase">
                 <p class="collection-price">₱395<span> each</span></p>
-                <a class="btn btn-primary collection-order" href="mailto:hello@thegentleshepherdco.com?subject=TGSC%20Order%3A%20Jesus%20Keepsake%20Pin%20Collection&amp;body=Hello%20TGSC%2C%0A%0AI'd%20like%20to%20order%20Jesus%20Keepsake%20Pin%20Collection.%0APin%20design%20(Good%20Shepherd%20%2F%20Keep%20Jesus%20Close)%3A%20%0AQuantity%3A%20%0ADelivery%20city%3A%20%0A%0AThank%20you!" aria-label="Order Jesus Keepsake Pin Collection">Order Now</a>
+                <div class="pin-cart-options"><button type="button" class="btn btn-primary collection-order cart-add" data-product-id="pin-shepherd" data-product-name="Good Shepherd Pin" data-product-price="395" data-product-image="products/studio/keepsake-pins.webp" aria-label="Add Good Shepherd Pin to cart">Add Shepherd pin</button><button type="button" class="btn btn-primary collection-order cart-add" data-product-id="pin-heart" data-product-name="Keep Jesus Close Heart Pin" data-product-price="395" data-product-image="products/studio/keepsake-pins.webp" aria-label="Add Keep Jesus Close Heart Pin to cart">Add Heart pin</button></div>
               </div>
             </div>
           </article>
@@ -128,7 +133,7 @@
               <p>Cream canvas tote with the signature Keep Jesus Close design, presented alongside its ribbon-wrapped version.</p>
               <div class="collection-purchase">
                 <p class="collection-price">₱495</p>
-                <a class="btn btn-primary collection-order" href="mailto:hello@thegentleshepherdco.com?subject=TGSC%20Order%3A%20The%20Gentle%20Shepherd%20Co.%20Tote&amp;body=Hello%20TGSC%2C%0A%0AI'd%20like%20to%20order%20The%20Gentle%20Shepherd%20Co.%20Tote.%0AQuantity%3A%20%0ADelivery%20city%3A%20%0A%0AThank%20you!" aria-label="Order The Gentle Shepherd Co. Tote">Order Now</a>
+                <button type="button" class="btn btn-primary collection-order cart-add" data-product-id="tote" data-product-name="The Gentle Shepherd Co. Tote" data-product-price="495" data-product-image="products/studio/tote-closeup.webp" aria-label="Add The Gentle Shepherd Co. Tote to cart">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -136,7 +141,7 @@
         <div class="collection-contact">
           <div><h3>Gifting something meaningful?</h3><p>We're happy to help you find the right keepsake or accessory.</p></div>
           <div class="collection-contact-actions">
-            <a class="btn btn-primary" href="mailto:hello@thegentleshepherdco.com?subject=TGSC%20Collection%20Order">Order by Email</a>
+            <a class="btn btn-primary" href="mailto:hello@thegentleshepherdco.com?subject=TGSC%20Collection%20Order">Contact Us</a>
             <a class="btn btn-ghost" href="https://instagram.com/thegentleshepherdco" target="_blank" rel="noopener">Instagram</a>
           </div>
         </div>
@@ -194,10 +199,10 @@
           <details><summary>How do I care for my plush?</summary><p>We recommend gentle spot cleaning with a damp cloth and mild soap. Avoid machine washing, soaking, bleaching, or tumble drying to help preserve the shape, embroidery, and softness.</p></details>
           <details><summary>Do you accept bulk orders?</summary><p>Yes. We welcome bulk-order inquiries for gifts, events, churches, schools, and special occasions. Please contact us for availability, pricing, and lead time.</p></details>
           <details><summary>Where do you ship from?</summary><p>We ship from Fort BGC, Taguig, Philippines.</p></details>
-          <details><summary>Do you ship nationwide?</summary><p>Yes. We ship within the Philippines. Shipping options and rates may depend on your location and the courier available at the time of checkout.</p></details>
+          <details><summary>Do you ship nationwide?</summary><p>Yes. We ship within the Philippines. Shipping options and rates depend on your location and available couriers. We'll confirm the shipping fee after receiving your order request.</p></details>
           <details><summary>Do you offer international shipping?</summary><p>International shipping may be available upon request. Please contact us before placing an order so we can check available shipping options and estimated costs.</p></details>
           <details><summary>How long does delivery take?</summary><p>Delivery time depends on your location and the courier. Once your order has been shipped, we will send tracking details when available.</p></details>
-          <details><summary>What payment methods do you accept?</summary><p>Available payment methods may include bank transfer, GCash, Maya, card payments, or other checkout options shown on the website at the time of purchase.</p></details>
+          <details><summary>What payment methods do you accept?</summary><p>We will confirm available payment methods and your final order total after receiving your order by email. No payment is taken through the shopping cart.</p></details>
           <details><summary>Can I change my order after placing it?</summary><p>Please contact us as soon as possible. If your order has not yet been packed or shipped, we’ll do our best to help. Once an order has shipped, changes may no longer be possible.</p></details>
           <details><summary>Do you accept returns or exchanges?</summary><p>Returns or exchanges are accepted for confirmed defects or quality concerns upon arrival. Please contact us within 24–48 hours of receiving your order and include your order number plus clear photos or videos for review.</p></details>
           <details><summary>Will the accessories be exactly the same?</summary><p>Some accessories or small details may vary slightly depending on availability and production. We always aim to keep the overall look, quality, and design consistent.</p></details>
@@ -218,7 +223,7 @@
           <p class="eyebrow">International Shipping</p>
           <h2>By request</h2>
           <p>We accept international orders when shipping is available to your country.</p>
-          <p>Shipping fees are not fixed at checkout because rates depend on the destination, item weight, and package size. Please contact us before placing an international order so we can check the shipping fee for you.</p>
+          <p>Shipping fees are confirmed separately because rates depend on the destination, item weight, and package size. Please contact us before placing an international order so we can check the shipping fee for you.</p>
           <p>International customers are responsible for any customs fees, duties, taxes, or import charges required by their country.</p>
           <a class="text-link" href="mailto:hello@thegentleshepherdco.com?subject=International%20Shipping%20Inquiry">Request an international shipping quote →</a>
         </article>
@@ -315,5 +320,32 @@
   </footer>
 
   <script src="script.js"></script>
+  <dialog class="cart-dialog" id="shopping-cart" aria-labelledby="cart-heading">
+    <div class="cart-dialog-header">
+      <div>
+        <h2 id="cart-heading" tabindex="-1">Your shopping cart</h2>
+        <p class="cart-item-count" id="cart-item-count">0 items</p>
+      </div>
+      <button class="cart-close" id="cart-close" type="button" aria-label="Close shopping cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-dialog-footer">
+      <div class="cart-subtotal"><span>Item subtotal</span><strong id="cart-subtotal">₱0</strong></div>
+      <div class="cart-shipping"><span>Delivery</span><span>Confirmed separately</span></div>
+      <div class="cart-subtotal cart-total"><span>Total before shipping</span><strong id="cart-total">₱0</strong></div>
+      <p class="cart-note">Review your items, then open an email with your order summary. We’ll confirm shipping and payment after you send it.</p>
+      <a class="btn btn-primary cart-place-order" id="cart-checkout" aria-disabled="true" role="link">Continue to Order by Email</a>
+      <button class="cart-copy" id="cart-copy" type="button" disabled>Copy order details</button>
+      <textarea id="cart-copy-fallback" class="cart-copy-fallback" aria-label="Order details to copy" readonly hidden></textarea>
+      <p class="cart-message" id="cart-message" aria-live="polite"></p>
+      <button class="cart-continue" id="cart-continue" type="button">Continue shopping</button>
+    </div>
+  </dialog>
+  <div class="cart-toast" id="cart-toast" hidden>
+    <span id="cart-toast-text" role="status" aria-live="polite"></span>
+    <button type="button" id="cart-toast-open">View cart</button>
+  </div>
+  <script src="cart.js"></script>
+
 </body>
 </html>
