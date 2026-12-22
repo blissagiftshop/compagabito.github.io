@@ -38,6 +38,7 @@
   // Bundle savings apply to qualifying items regardless of how they were added.
   // A plush, scarf or tag can only be counted in one matched bundle.
   const BUNDLE_OFFERS = [
+    { name: 'Complete Keepsake Gift Bundle', ids: ['plush', 'name-tag', 'scarf', 'pin-shepherd', 'pin-heart', 'tote'], price: 3495 },
     { name: 'Personalized Scarf Look', ids: ['plush', 'scarf', 'name-tag'], price: 2445 },
     { name: 'Personalized Keepsake Bundle', ids: ['plush', 'name-tag'], price: 2295 },
     { name: 'Scarf Look', ids: ['plush', 'scarf'], price: 2145 }

@@ -202,3 +202,12 @@ body.cart-open{overflow:hidden}
 .keepsake-bundle-purchase .bundle-savings{margin-top:6px}
 .cart-bundle-savings{color:var(--green);font-weight:600}
 .cart-bundle-savings[hidden]{display:none}
+
+/* Complete gift bundle: actual boxed keepsake and included accessory photographs. */
+.complete-gift-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:rgba(185,138,59,.22);overflow:hidden}
+.complete-gift-photos .collection-photo{aspect-ratio:4/5}
+.complete-gift-accessories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;min-width:0}
+.gift-inclusions{padding:0 0 0 18px;margin:-6px 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:7px;color:#536158;font-size:14px;line-height:1.45}
+.gift-inclusions li::marker{color:var(--gold)}
+.complete-gift .collection-featured-purchase{align-items:center}
+@media(max-width:650px){.gift-inclusions{grid-template-columns:1fr;gap:5px;font-size:13px;margin-bottom:16px}}
