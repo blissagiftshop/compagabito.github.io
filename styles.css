@@ -178,3 +178,18 @@ body.cart-open{overflow:hidden}
 @media(max-width:1120px){.main-nav{position:fixed;top:82px;left:20px;right:20px;background:#fffdf9;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:none;flex-direction:column;align-items:stretch}.main-nav.open{display:flex}.menu-toggle{display:block}.nav-wrap{gap:12px}.header-cart{order:1}.menu-toggle{order:2}}
 @media(max-width:650px){.nav-wrap{gap:8px}.brand img{width:clamp(115px,35vw,155px)}.header-cart{font-size:12px;padding:6px 8px;gap:5px}.cart-count{min-width:22px;height:22px}.cart-dialog-header{padding:19px 18px 14px}.cart-dialog-header h2{font-size:30px}.cart-items{padding:0 16px}.cart-dialog-footer{padding:15px 16px max(14px,env(safe-area-inset-bottom))}.cart-line{grid-template-columns:64px minmax(0,1fr);gap:11px;padding:14px 0}.cart-line img{width:64px;height:80px}.cart-toast{font-size:12px;padding:10px 12px}}
 @media(max-height:560px){.cart-dialog-footer{max-height:54vh}}
+
+/* Personalized bundle and mix-and-match looks */
+.cart-bundle-add{cursor:pointer;border:0;font-family:Inter,sans-serif}
+.keepsake-bundle{margin-top:20px;padding:20px;border-radius:12px;border:1px solid rgba(185,138,59,.30);background:#f7f2e8}
+.keepsake-bundle h4{margin:0 0 6px;font:600 26px/1.1 "Cormorant Garamond",serif;color:var(--green)}
+.keepsake-bundle-info p{margin:0 0 16px;font-size:14px}
+.keepsake-bundle-purchase{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.keepsake-bundle-purchase .bundle-price{margin:0;color:var(--green);font-weight:600;font-size:27px;line-height:1.2;letter-spacing:-.035em}
+.keepsake-bundle-purchase .collection-order{width:auto;margin:0;align-self:center}
+.keepsake-styles{margin-top:72px;padding-top:52px;border-top:1px solid var(--line);scroll-margin-top:100px}
+.keepsake-styles .collection-intro{margin-bottom:28px}
+.styling-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:820px;margin:auto}
+.styling-card .collection-photo{aspect-ratio:4/5}
+@media(max-width:650px){.keepsake-bundle{padding:15px}.keepsake-bundle h4{font-size:23px}.keepsake-styles{margin-top:50px;padding-top:36px}.styling-grid{gap:14px}.styling-card .collection-purchase .collection-order{width:100%}.keepsake-bundle-purchase .collection-order{width:100%}}
+@media(max-width:480px){.styling-grid{grid-template-columns:1fr}.styling-card .collection-card-body{padding:20px}}

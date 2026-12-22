@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261222-bundle" />
 </head>
 <body>
   <header class="site-header" id="top">
@@ -43,13 +43,13 @@
           <h1>Keep Jesus<br />Close.</h1>
           <p class="hero-copy">Make it personal. Write your name or a loved one’s name on the keepsake card and slip it into the soft name tag — a little reminder that you are loved, chosen, and never alone.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#shop">Shop the Collection</a>
-            <a class="btn btn-ghost" href="#name-tag">Shop the Name Tag</a>
+            <button type="button" class="btn btn-primary cart-bundle-add" data-cart-bundle="plush,name-tag" data-bundle-name="Personalized Keepsake Bundle">Add Bundle · ₱2,390</button>
+            <a class="btn btn-ghost" href="#shop">Shop the Collection</a>
           </div>
         </div>
         <figure class="collection-hero-figure">
           <img src="products/studio/personalized-keepsake-hero.webp" alt="Jesus Keepsake Plush with a flowing cream robe and the optional name tag displaying the example name Grace" width="1122" height="1402" fetchpriority="high" />
-          <figcaption>Shown with the optional Keepsake Name Tag (₱449, sold separately) · AI-styled presentation</figcaption>
+          <figcaption>Personalized Keepsake Bundle · Plush + Name Tag · AI-styled presentation</figcaption>
         </figure>
       </div>
     </section>
@@ -83,6 +83,16 @@
                 </div>
                 <button type="button" class="btn btn-primary collection-order cart-add" data-product-id="plush" data-product-name="Jesus Keepsake Plush with Heart Necklace and Headband" data-product-price="1995" data-product-image="products/studio/jesus-keepsake-flowing-robe.webp" aria-label="Add Jesus Keepsake Plush with Heart Necklace and Headband to cart">Add to Cart</button>
               </div>
+              <div class="keepsake-bundle">
+                <div class="keepsake-bundle-info">
+                  <h4>Personalized Keepsake Bundle</h4>
+                  <p>Jesus plush with heart necklace, headband and the keepsake name tag.</p>
+                </div>
+                <div class="keepsake-bundle-purchase">
+                  <p class="bundle-price">₱2,390</p>
+                  <button type="button" class="btn btn-primary collection-order cart-bundle-add" data-cart-bundle="plush,name-tag" data-bundle-name="Personalized Keepsake Bundle">Add Both to Cart</button>
+                </div>
+              </div>
             </div>
           </article>
           <article class="collection-card" id="name-tag">
@@ -93,8 +103,8 @@
               <h3>Keepsake Name Tag</h3>
               <p>Make your plush uniquely yours. Write your name or a loved one’s name on the included keepsake card and slip it into the soft, heart-embroidered name tag.</p>
               <div class="collection-purchase">
-                <p class="collection-price">₱449</p>
-                <button type="button" class="btn btn-primary collection-order cart-add" data-product-id="name-tag" data-product-name="Keepsake Name Tag" data-product-price="449" data-product-image="products/studio/keepsake-name-tag-closeup.webp" aria-label="Add Keepsake Name Tag to cart">Add to Cart</button>
+                <p class="collection-price">₱395</p>
+                <button type="button" class="btn btn-primary collection-order cart-add" data-product-id="name-tag" data-product-name="Keepsake Name Tag" data-product-price="395" data-product-image="products/studio/keepsake-name-tag-closeup.webp" aria-label="Add Keepsake Name Tag to cart">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -138,6 +148,41 @@
             </div>
           </article>
         </div>
+        <section class="keepsake-styles" id="style-options" aria-labelledby="style-options-heading">
+          <div class="narrow center collection-intro">
+            <p class="eyebrow">Style options</p>
+            <h2 id="style-options-heading">Make your keepsake your own.</h2>
+            <p class="lead">Mix and match the removable accessories for a look that's uniquely yours. Each look includes the signature plush, heart necklace and headband, plus the accessories shown.</p>
+          </div>
+          <div class="styling-grid">
+            <article class="collection-card styling-card">
+              <a class="collection-photo" href="products/studio/keepsake-scarf-style.webp" aria-label="Enlarge The Scarf Look studio photo" target="_blank" rel="noopener">
+                <img src="products/studio/keepsake-scarf-style.webp" alt="Jesus Keepsake Plush with a flowing cream robe, crimson embroidered-cross scarf and headband" width="1122" height="1402" loading="lazy" decoding="async" />
+              </a>
+              <div class="collection-card-body">
+                <h3>The Scarf Look</h3>
+                <p>Dress your plush in the crimson cross scarf for a cozy, faith-filled look.</p>
+                <div class="collection-purchase">
+                  <p class="collection-price">₱2,244</p>
+                  <button type="button" class="btn btn-primary collection-order cart-bundle-add" data-cart-bundle="plush,scarf" data-bundle-name="The Scarf Look">Add This Look</button>
+                </div>
+              </div>
+            </article>
+            <article class="collection-card styling-card">
+              <a class="collection-photo" href="products/studio/keepsake-scarf-name-tag-style.webp" aria-label="Enlarge The Personalized Scarf Look studio photo" target="_blank" rel="noopener">
+                <img src="products/studio/keepsake-scarf-name-tag-style.webp" alt="Jesus Keepsake Plush wearing a crimson cross scarf and cream name tag with the example name Grace" width="1122" height="1402" loading="lazy" decoding="async" />
+              </a>
+              <div class="collection-card-body">
+                <h3>The Personalized Scarf Look</h3>
+                <p>Pair the scarf with the name tag and slip in a name that's close to your heart.</p>
+                <div class="collection-purchase">
+                  <p class="collection-price">₱2,639</p>
+                  <button type="button" class="btn btn-primary collection-order cart-bundle-add" data-cart-bundle="plush,scarf,name-tag" data-bundle-name="The Personalized Scarf Look">Add This Look</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
         <div class="collection-contact">
           <div><h3>Gifting something meaningful?</h3><p>We're happy to help you find the right keepsake or accessory.</p></div>
           <div class="collection-contact-actions">
@@ -345,7 +390,7 @@
     <span id="cart-toast-text" role="status" aria-live="polite"></span>
     <button type="button" id="cart-toast-open">View cart</button>
   </div>
-  <script src="cart.js"></script>
+  <script src="cart.js?v=20261222-bundle"></script>
 
 </body>
 </html>

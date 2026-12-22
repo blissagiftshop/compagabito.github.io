@@ -26,6 +26,15 @@
     return next;
   }
 
+  // Add every item in a look atomically, so a bundle can never be partially added.
+  function addBundle(catalog, raw, ids) {
+    if (!Array.isArray(ids) || !ids.length || new Set(ids).size !== ids.length) return null;
+    const next = normalizeCart(catalog, raw);
+    if (ids.some(id => !Object.prototype.hasOwnProperty.call(catalog, id) || (next[id] || 0) >= MAX_QUANTITY)) return null;
+    for (const id of ids) next[id] = (next[id] || 0) + 1;
+    return next;
+  }
+
   function summarize(catalog, raw) {
     const current = normalizeCart(catalog, raw);
     const items = Object.entries(current).map(([id, quantity]) => ({
@@ -51,7 +60,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { normalizeCart, changeQuantity, summarize, orderText, mailLink, peso };
+    module.exports = { normalizeCart, changeQuantity, addBundle, summarize, orderText, mailLink, peso };
   }
   if (typeof document === 'undefined') return;
 
@@ -175,6 +184,20 @@
       toastText.textContent = 'Added ' + catalog[id].name + ' to your cart.';
       toast.hidden = false;
       clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+    });
+  }
+  for (const button of document.querySelectorAll('[data-cart-bundle]')) {
+    button.addEventListener('click', () => {
+      const ids = button.dataset.cartBundle.split(',').map(id => id.trim()).filter(Boolean);
+      const next = addBundle(catalog, cart, ids);
+      if (!next) {
+        showCart(button);
+        message.textContent = 'This look could not be added. Check the cart quantities (maximum ' + MAX_QUANTITY + ' of each item).';
+        return;
+      }
+      cart = next;
+      save(); render(); showCart(button);
+      message.textContent = 'Added ' + button.dataset.bundleName + ' to your cart.';
     });
   }
   list.addEventListener('click', event => {
