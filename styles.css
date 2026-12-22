@@ -349,3 +349,28 @@ section[id],#travel-tote,.keepsake-styles,.accessory-duo{scroll-margin-top:165px
 .journey-feature-photo figcaption{font-size:11px;color:#6b7066;text-align:right;margin-top:7px}
 .journey-feature a:focus-visible,.journey-feature button:focus-visible{outline:3px solid #85601f;outline-offset:4px}
 @media(max-width:750px){.journey-feature{padding:48px 0}.journey-feature-inner{grid-template-columns:1fr;gap:27px;max-width:630px}.journey-feature-photo{grid-row:1}.journey-feature-copy{text-align:center}.journey-feature-copy p{margin-left:auto;margin-right:auto}}
+
+/* Signature boxed keepsake as a gift and as a display piece at home. */
+.boxed-moments{padding:64px 0 58px;background:#fffdfa;border-bottom:1px solid var(--line)}
+.boxed-moments-intro{text-align:center;max-width:740px;margin:0 auto 28px}
+.boxed-moments-intro h2{font-size:clamp(40px,4.2vw,60px);margin:0 0 12px}
+.boxed-moments-intro p{margin:0;color:#526258;font-size:16px}
+.boxed-moments-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.boxed-moments-grid figure{margin:0;min-width:0}
+.boxed-moments-grid a{display:block;border-radius:13px;overflow:hidden;background:#f1e9dd}
+.boxed-moments-grid img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:contain}
+.boxed-moments-grid figcaption{padding:17px 5px 0}
+.boxed-moments-grid figcaption h3{font-size:clamp(24px,2.5vw,32px);margin:0 0 7px}
+.boxed-moments-grid figcaption p{font-size:14px;line-height:1.65;margin:0;color:#526258}
+.boxed-moments-note{font-size:11px;color:#6b7066;text-align:center;margin:24px auto 14px}
+.boxed-moments-cta{text-align:center}
+.boxed-moments a:focus-visible{outline:3px solid #85601f;outline-offset:4px}
+@media(max-width:750px){.boxed-moments{padding:45px 0}.boxed-moments-grid{grid-template-columns:1fr;max-width:560px;margin:auto;gap:28px}.boxed-moments-grid figcaption{text-align:center;padding:12px 4px 0}.boxed-moments-intro{max-width:560px}.boxed-moments-note{margin:24px auto 12px}}
+
+/* Manual GCash payment reference, collapsed by default. */
+.checkout-gcash{margin:12px 0;border:1px solid #ded9cb;border-radius:12px;background:#fffdf9;padding:12px 14px;color:#173f34}
+.checkout-gcash summary{cursor:pointer;font-weight:650;font-size:.95rem}
+.checkout-gcash-content{padding-top:12px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.checkout-gcash-content img{display:block;width:180px;max-width:100%;height:auto;border-radius:8px}
+.checkout-gcash-content p{margin:0;font-size:.85rem;line-height:1.5;color:#46554b}
+.checkout-gcash-content>a:last-child{font-size:.86rem;color:#173f34;text-decoration:underline;text-underline-offset:3px}
