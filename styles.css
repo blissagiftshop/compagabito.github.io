@@ -281,3 +281,16 @@ body.cart-open{overflow:hidden}
 .site-footer .footer-brand-lockup .brand-symbol{width:61px;height:63px;flex-basis:61px;filter:brightness(1.19)}
 .site-footer .footer-brand-lockup .brand-wordmark{font-size:19px;letter-spacing:.045em}
 @media(max-width:650px){.site-footer .footer-brand-lockup{gap:10px}.site-footer .footer-brand-lockup .brand-symbol{width:48px;height:50px;flex-basis:48px}.site-footer .footer-brand-lockup .brand-wordmark{font-size:17px}}
+
+/* Main logo follows the centered, title-case lockup printed on the TGSC travel tote. */
+.site-header .nav-wrap{min-height:120px}
+.site-header .brand-lockup{flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:6px 0}
+.site-header .brand-lockup .brand-symbol{width:41px;height:42px;flex:0 0 42px}
+.brand-lockup .brand-wordmark{align-items:center;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:600;line-height:1.02;letter-spacing:-.035em;gap:0}
+.brand-lockup .brand-wordmark sup{font-size:.55em;letter-spacing:0;margin-left:2px}
+.site-footer .footer-brand-lockup{flex-direction:column;align-items:center;gap:5px;margin-bottom:20px}
+.site-footer .footer-brand-lockup .brand-symbol{width:55px;height:57px;flex:0 0 57px}
+.site-footer .footer-brand-lockup .brand-wordmark{font-size:24px;letter-spacing:-.035em;line-height:1.04}
+@media(max-width:1120px){.site-header .main-nav{top:120px}}
+@media(max-width:650px){.site-header .nav-wrap{min-height:100px}.site-header .main-nav{top:100px}.site-header .brand-lockup{gap:3px;padding:5px 0}.site-header .brand-lockup .brand-symbol{width:32px;height:34px;flex:0 0 34px}.site-header .brand-lockup .brand-wordmark{font-size:16px}.site-footer .footer-brand-lockup .brand-symbol{width:46px;height:48px;flex:0 0 48px}.site-footer .footer-brand-lockup .brand-wordmark{font-size:21px}}
+@media(max-width:370px){.site-header .brand-lockup .brand-wordmark{font-size:15px}}
