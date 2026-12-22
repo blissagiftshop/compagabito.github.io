@@ -99,3 +99,8 @@ section[id]{scroll-margin-top:100px}
 }
 @media(max-width:360px){.collection-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.collection-photo img,.btn{transition:none}}
+
+/* The studio edits are paired with the original product photos. */
+.collection-hero-figure > a{display:block}
+.collection-hero-figure figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.collection-photo-note{margin:12px 0 0;color:#605b50}
